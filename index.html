@@ -197,4 +197,5 @@ fetch('datos.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
   $('#act').textContent=D.actualizado?'Actualizado: '+D.actualizado+' · punto rojo = día modificado':'';
   prox();mes();if(D.dias[hoy])det(hoy);
 }).catch(()=>{$('#prox').textContent='No se pudo cargar datos.json'}).finally(sinc);
-</script></body></html>
+</script>
+<script src="habitos.js"></script></body></html>
