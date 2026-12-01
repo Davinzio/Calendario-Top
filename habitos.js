@@ -1,4 +1,4 @@
-/* Hábitos y objetivos — se guardan solo en este móvil (no en GitHub) */
+/* Hábitos y objetivos — se guardan solo en este aparato (no en GitHub) */
 (() => {
 const K = 'habitos_v1';
 const COLS = ['#8fa9b3', '#f25c6b', '#7c9cf5', '#f5b041', '#58d68d', '#c39bd3', '#48c9b0'];
@@ -35,49 +35,42 @@ const toggle = (id, s) => {
 };
 const daysOf = id => Object.keys(S.log).filter(s => S.log[s].includes(id)).sort();
 
-let tab = 'cal', sel = today(), view = 'M', ref = today();
+let sel = today(), view = 'M', ref = today();
 
 /* ---------- estilos ---------- */
 const st = document.createElement('style');
 st.textContent = `
-#hb-bar{position:fixed;left:0;right:0;bottom:0;display:flex;background:#1b1b1b;border-top:1px solid #333;z-index:10001;padding-bottom:env(safe-area-inset-bottom)}
-#hb-bar button{flex:1;padding:13px;background:none;border:0;color:#888;font:600 15px system-ui,sans-serif}
-#hb-bar button.on{color:#fff}
-#hb-strip{position:fixed;left:0;right:0;bottom:calc(49px + env(safe-area-inset-bottom));background:#1b1b1b;border-top:1px solid #333;z-index:10000;padding:8px 10px;font:14px system-ui,sans-serif;color:#eee}
-#hb-stats{position:fixed;left:0;right:0;top:0;bottom:calc(49px + env(safe-area-inset-bottom));overflow:auto;background:#121212;color:#eee;z-index:9999;padding:12px;font:14px system-ui,sans-serif;display:none}
 .hb-row{display:flex;align-items:center;gap:8px}
-.hb-nav{background:#2a2a2a;border:0;color:#eee;border-radius:9px;min-width:38px;height:34px;font-size:18px}
+.hb-nav{background:var(--card);border:1px solid var(--bd);color:var(--fg);border-radius:12px;min-width:40px;height:38px;font-size:18px}
 .hb-nav:disabled{opacity:.3}
-.hb-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;justify-content:center}
-.hb-pill{border:2px solid var(--c);background:transparent;color:#eee;border-radius:999px;padding:7px 14px;font:600 14px system-ui,sans-serif}
+.hb-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;justify-content:center}
+.hb-pill{border:2px solid var(--c);background:transparent;color:var(--fg);border-radius:999px;padding:7px 14px;font:600 14px Inter,system-ui,sans-serif}
 .hb-pill.on{background:var(--c);color:#111}
-.hb-seg{display:flex;gap:6px;margin-bottom:8px}
-.hb-seg button{flex:1;background:#2a2a2a;border:0;color:#bbb;border-radius:10px;padding:10px;font:600 14px system-ui,sans-serif}
-.hb-seg button.on{background:#ddd;color:#111}
-.hb-h{font-size:16px;margin:18px 0 8px}
-.hb-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.hb-card{background:#1e1e1e;border-radius:12px;padding:10px}
+.hb-seg{display:flex;gap:4px;background:var(--in);border-radius:12px;padding:3px;margin-bottom:10px}
+.hb-seg button{flex:1;background:none;border:0;color:var(--mu);border-radius:9px;padding:9px;font:600 14px Inter,system-ui,sans-serif}
+.hb-seg button.on{background:var(--card);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.hb-h{font-size:12px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;margin:20px 0 8px}
+.hb-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.hb-card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px;box-shadow:var(--sh)}
 .hb-card h3{margin:0;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:6px}
-.hb-sub{color:#aaa;font-size:12px;margin:3px 0 8px}
+.hb-sub{color:var(--mu);font-size:12px;margin:3px 0 8px}
 .hb-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .hb-y{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:2px}
-.hb-l{text-align:center;color:#777;font-size:11px}
-.hb-c{aspect-ratio:1;border-radius:6px;background:#2e2e2e}
+.hb-l{text-align:center;color:var(--mu);font-size:11px}
+.hb-c{aspect-ratio:1;border-radius:6px;background:var(--in)}
 .hb-y .hb-c{border-radius:2px}
-.hb-c.f{opacity:.3}
+.hb-c.f{opacity:.35}
 .hb-c.x{visibility:hidden}
-.hb-c.t{outline:2px solid #fff;outline-offset:-2px}
-.hb-ic{background:none;border:0;color:#888;font-size:15px;padding:2px 4px}
-.hb-btn{background:#2a2a2a;border:0;color:#eee;border-radius:10px;padding:10px 13px;font:600 14px system-ui,sans-serif}
-.hb-barra{height:10px;background:#2e2e2e;border-radius:5px;overflow:hidden;margin:4px 0 6px}
-.hb-barra i{display:block;height:100%;background:#7c9cf5}
-body{padding-bottom:160px!important}
+.hb-c.t{outline:2px solid var(--fg);outline-offset:-2px}
+.hb-ic{background:none;border:0;color:var(--mu);font-size:15px;padding:2px 4px}
+.hb-btn{background:var(--card);border:1px solid var(--bd);color:var(--fg);border-radius:10px;padding:9px 13px;font:600 14px Inter,system-ui,sans-serif}
+.hb-barra{height:10px;background:var(--in);border-radius:5px;overflow:hidden;margin:4px 0 6px}
+.hb-barra i{display:block;height:100%;background:var(--ac)}
 `;
 document.head.appendChild(st);
 
-const mk = (id, tag = 'div') => { const x = document.createElement(tag); x.id = id; document.body.appendChild(x); return x; };
-const el = { stats: mk('hb-stats'), strip: mk('hb-strip'), bar: mk('hb-bar'), file: mk('hb-file', 'input') };
-el.file.type = 'file'; el.file.accept = 'application/json,.json'; el.file.style.display = 'none';
+const el = { stats: document.getElementById('v-hab'), strip: document.getElementById('hab-strip'), file: document.createElement('input') };
+el.file.type = 'file'; el.file.accept = 'application/json,.json'; el.file.style.display = 'none'; document.body.appendChild(el.file);
 
 /* ---------- cálculos ---------- */
 function streaks(h) {
@@ -186,11 +179,10 @@ function strip() {
 
 function render() {
   if (sel > today()) sel = today();
-  el.bar.innerHTML = `<button class="${tab === 'cal' ? 'on' : ''}" data-a="cal">📅 Turnos</button><button class="${tab === 'hab' ? 'on' : ''}" data-a="hab">📊 Hábitos</button>`;
-  el.strip.style.display = tab === 'cal' && S.habits.length ? '' : 'none';
-  el.stats.style.display = tab === 'hab' ? 'block' : 'none';
-  if (tab === 'cal') strip(); else stats();
+  el.strip.style.display = S.habits.length ? '' : 'none';
+  strip(); stats();
 }
+window.habRender = render;
 
 /* ---------- acciones ---------- */
 function act(e) {
@@ -202,7 +194,6 @@ function act(e) {
   switch (a) {
     case 'prev': sel = add(sel, -1); break;
     case 'next': if (sel < T) sel = add(sel, 1); break;
-    case 'cal': case 'hab': tab = a; ref = T; window.scrollTo(0, 0); break;
     case 'v': view = id; break;
     case 'rp': case 'rn': {
       const n = a === 'rp' ? -1 : 1;
@@ -261,7 +252,7 @@ function act(e) {
   }
   save(); render();
 }
-[el.stats, el.strip, el.bar].forEach(x => x.addEventListener('click', act));
+[el.stats, el.strip].forEach(x => x.addEventListener('click', act));
 
 el.file.onchange = () => {
   const f = el.file.files[0]; if (!f) return;
@@ -277,14 +268,10 @@ el.file.onchange = () => {
   r.readAsText(f);
 };
 
-/* Al tocar un día del calendario, la barra de hábitos salta a ese día (si la casilla lleva la fecha) */
+/* Al tocar un día del calendario, la barra de hábitos salta a ese día */
 document.addEventListener('click', e => {
-  if (tab !== 'cal' || e.target.closest('#hb-strip,#hb-bar,#hb-stats')) return;
-  for (let n = e.target; n && n !== document.body; n = n.parentElement) {
-    if (!n.attributes) continue;
-    const v = [...n.attributes].map(a => a.value).join(' ').match(/\b\d{4}-\d{2}-\d{2}\b/);
-    if (v) { const d = pd(v[0]); if (d <= today()) { sel = d; strip(); } return; }
-  }
+  const b = e.target.closest('#cuad [data-k]');
+  if (b) { const d = pd(b.dataset.k); if (d <= today()) { sel = d; strip(); } }
 }, true);
 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
