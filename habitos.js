@@ -175,6 +175,10 @@ function strip() {
     <b style="flex:1;text-align:center">${isT ? 'Hoy · ' : ''}${DN[sel.getDay()]} ${sel.getDate()} ${MS[sel.getMonth()]}</b>
     <button class="hb-nav" data-a="next"${sel >= T ? ' disabled' : ''}>›</button></div>
     <div class="hb-pills">${S.habits.map(h => `<button class="hb-pill${done(h.id, s) ? ' on' : ''}" style="--c:${h.color}" data-t="${h.id}|${s}">${done(h.id, s) ? '✓ ' : ''}${esc(h.name)}</button>`).join('')}</div>`;
+  const hh = document.getElementById('hoy-hab'), t = ds(T);
+  if (hh) hh.innerHTML = S.habits.length
+    ? `<div class="hb-pills" style="margin-top:0;justify-content:flex-start">${S.habits.map(h => `<button class="hb-pill${done(h.id, t) ? ' on' : ''}" style="--c:${h.color}" data-t="${h.id}|${t}">${done(h.id, t) ? '✓ ' : ''}${esc(h.name)}</button>`).join('')}</div>`
+    : '<div class="hb-sub" style="margin:0">Aún no tienes hábitos. Créalos en la pestaña Hábitos.</div>';
 }
 
 function render() {
@@ -253,6 +257,20 @@ function act(e) {
   save(); render();
 }
 [el.stats, el.strip].forEach(x => x.addEventListener('click', act));
+document.addEventListener('click', e => { if (e.target.closest('#hoy-hab')) act(e); });
+
+/* Resumen de un mes para el cierre de mes de la pantalla Hoy */
+window.habInfo = ym => {
+  const [y, m] = ym.split('-').map(Number), a = new Date(y, m - 1, 1), b = new Date(y, m, 0), Y = String(y);
+  return {
+    hab: S.habits.map(h => ({ n: h.name, pct: pct(h, a, b) })),
+    obj: S.goals.map(g => {
+      const h = S.habits.find(x => x.id === g.habit);
+      const c = h ? daysOf(h.id).filter(s => s.startsWith(Y)).length : g.items.filter(it => it.d.startsWith(Y)).length;
+      return { n: g.name, c, t: g.target };
+    })
+  };
+};
 
 el.file.onchange = () => {
   const f = el.file.files[0]; if (!f) return;
